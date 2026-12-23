@@ -1,0 +1,49 @@
+# Piccolo app definition: in Piccolo's Apps, choose Custom App and paste this in.
+type: user
+
+inputs:
+  __app_address__:
+    type: string
+    label: "App Address"
+    description: "The start of the site's web address: 'air' gives air.<your domain>."
+    default: "air"
+    required: true
+    validation:
+      regex: "^[a-z][a-z0-9]{0,15}$"
+      message: "Use lowercase letters and numbers, start with a letter, max 16 characters."
+
+listeners:
+  - name: __primary
+    guest_port: 8080
+    flow: tcp
+    protocol: http
+    auth:
+      rules:
+        # A public website: anyone can open every page without signing in to Piccolo.
+        - path: "/"
+          type: prefix
+          strategy: public
+
+services:
+  main:
+    image: ghcr.io/boris93/india-aqi:latest
+    bind_ports: [8080]
+
+resources:
+  priority: normal
+  memory:
+    min_required: 128MB
+    profile: bounded
+
+permissions:
+  network:
+    internet: allow # to read CPCB's feed
+
+healthcheck:
+  http:
+    path: /
+    timeout: 10s
+    retries: 3
+
+x-piccolo:
+  mode: service
