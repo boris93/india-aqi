@@ -56,8 +56,8 @@ These are rules of thumb, set on two hours of winter data. They marked 13 to 15 
 The site is packaged as an app for Piccolo, a home server:
 
 1. Every push to `main` runs the tests and builds `ghcr.io/boris93/india-aqi:latest` for Intel/AMD and ARM (`.github/workflows/publish.yml`). The image is about 7 MB and holds only the app and HTTPS certificates. It has to be public, because Piccolo downloads it without signing in.
-2. In Piccolo's Apps, choose Custom App, paste `app.yaml` and pick the address. Anyone can then open the site without a Piccolo account.
-3. After a later push, choose Update Image in Piccolo.
+2. In Piccolo's App Store, choose Custom App, paste `app.yaml` and pick the address. Anyone can then open the site without a Piccolo account.
+3. After a later push, open the app in Piccolo and choose Update.
 
 Piccolo adds HTTPS, which the location button needs, and compression (145 KB of readings travel as 33 KB). It also sends `Cross-Origin-Embedder-Policy: require-corp`, so a file from another site only loads if it is requested with CORS or marked as shareable. That is why the map sets `crossOrigin` on its tiles.
 
